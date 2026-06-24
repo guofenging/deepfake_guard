@@ -1,0 +1,9 @@
+# 训练/数据准备/评估额外依赖(开发环境用,生产镜像不含)
+-r requirements.txt
+
+# 数据集下载(parquet)
+pyarrow==24.0.0
+huggingface_hub==0.36.2
+
+# 可视化
+matplotlib==3.10.8

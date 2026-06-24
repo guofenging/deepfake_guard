@@ -1,0 +1,67 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ===== 测试 / 覆盖率 =====
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== 实验数据集 / 中间产物 =====
+# 数据集体积过大(313M+),不纳入版本控制,通过外部下载或 volume 挂载
+data/
+data_mixed/
+data_kyc/
+checkpoints/
+checkpoints_*/
+*.tmp
+
+# 训练产物(保留 weights/ 下的模型权重,但忽略运行期日志/checkpoint)
+*.log
+runs/
+wandb/
+mlruns/
+outputs/
+# 例外:保留训练日志样例
+!weights/training_log.csv
+
+# ===== 模型权重 =====
+# 默认提交 weights/*.pth 以便开箱即用;如改为 LFS/外链,取消下行注释
+# *.pth
+
+# ===== 环境变量 / 密钥 =====
+.env
+.env.*
+!.env.example
+*.key
+secrets/
+
+# ===== IDE / 系统 =====
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+.claude/
+
+# ===== Docker / 临时 =====
+.tmp/

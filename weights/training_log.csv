@@ -1,0 +1,2 @@
+epoch,train_loss,val_auc,val_acc,val_eer
+1,0.1333,0.9890,0.9504,0.0506

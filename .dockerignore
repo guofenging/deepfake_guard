@@ -1,0 +1,28 @@
+# 不计入镜像的文件(减小构建上下文)
+.venv/
+.tmp/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# 实验数据(镜像内不打包,通过 volume 挂载)
+data/
+data_mixed/
+data_kyc/
+checkpoints/
+checkpoints_*/
+*.csv
+
+# 文档/计划
+docs/
+*.md
+.claude/
+
+# IDE/系统
+.DS_Store
+.vscode/
+.idea/
+
+# git
+.git/
+.gitignore
