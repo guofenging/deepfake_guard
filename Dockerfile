@@ -26,8 +26,9 @@ WORKDIR /build
 
 # 先装 torch(CPU 版,从 PyPI 官方 CPU 轮子)+ torchvision
 # 使用 CPU-only index 避免 CUDA 依赖,镜像小 ~1.5GB
+# 同时 pin numpy<2:torch 2.2 不兼容 numpy 2.x,提前钉死避免被 torch 拉成 2.x 后再被 requirements 降级
 RUN pip install --index-url ${TORCH_INDEX_URL} \
-    torch==2.2.2 torchvision==0.17.2
+    "numpy<2" torch==2.2.2 torchvision==0.17.2
 
 # 其余依赖(传 PIP_INDEX_ARGS 透传镜像源参数;留空则走官方 PyPI)
 COPY requirements.txt .
