@@ -7,6 +7,14 @@ FROM python:3.10-slim AS builder
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
+# 可选:网络不佳时用 --build-arg 切换镜像源,例如:
+#   docker build \
+#     --build-arg TORCH_INDEX_URL=https://mirror.sjtu.edu.cn/pytorch-wheels/cpu \
+#     --build-arg PIP_INDEX_ARGS="--index-url https://pypi.tuna.tsinghua.edu.cn/simple" .
+# 默认 TORCH_INDEX_URL 指向官方 CPU 源、PIP_INDEX_ARGS 留空 = 走官方 PyPI
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
+ARG PIP_INDEX_ARGS=
+
 # CPU torch 需要的系统库(编译/运行)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
@@ -18,12 +26,12 @@ WORKDIR /build
 
 # 先装 torch(CPU 版,从 PyPI 官方 CPU 轮子)+ torchvision
 # 使用 CPU-only index 避免 CUDA 依赖,镜像小 ~1.5GB
-RUN pip install --index-url https://download.pytorch.org/whl/cpu \
+RUN pip install --index-url ${TORCH_INDEX_URL} \
     torch==2.2.2 torchvision==0.17.2
 
-# 其余依赖
+# 其余依赖(传 PIP_INDEX_ARGS 透传镜像源参数;留空则走官方 PyPI)
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install ${PIP_INDEX_ARGS} -r requirements.txt
 
 # ---------- Stage 2: runtime ----------
 FROM python:3.10-slim

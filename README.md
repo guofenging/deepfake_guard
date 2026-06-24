@@ -56,6 +56,22 @@ curl -X POST http://localhost:8000/detect \
 
 服务文档(Swagger UI):http://localhost:8000/docs
 
+### 国内网络加速构建(可选)
+
+Dockerfile 默认走 PyPI / PyTorch 官方源。国内网络拉 `torch` 较慢时,可不经修改文件、直接用 `--build-arg` 切换镜像源:
+
+```bash
+docker build \
+  --build-arg TORCH_INDEX_URL=https://mirror.sjtu.edu.cn/pytorch-wheels/cpu \
+  --build-arg PIP_INDEX_ARGS="--index-url https://pypi.tuna.tsinghua.edu.cn/simple" \
+  -t deepfake-guard .
+
+# 用 compose 时需在 docker-compose.yml 的 build.args 下声明同名参数,
+# 或直接用上面的 docker build 构建出镜像后,compose 中指定 image: deepfake-guard
+```
+
+> 仅构建期生效,不影响镜像内默认行为;留空即走官方源。
+
 ## 本地运行(无需 Docker)
 
 ```bash
@@ -90,6 +106,8 @@ python scripts/detect.py photo.jpg --weights weights/deepfake_guard_best.pth --p
 详见 [docs/METRICS.md](docs/METRICS.md)。
 
 ## 训练 / 重新校准
+
+> 数据集 `data_kyc/` 体积较大,未纳入仓库(见 `.gitignore`)。下方 `prepare_kyc.py` 会从零构建数据集目录。
 
 ```bash
 pip install -r requirements-training.txt
